@@ -1,0 +1,15 @@
+[Unit]
+Description=Portfolio Analytics Agent FastAPI service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/portfolio-agent
+EnvironmentFile=/etc/portfolio-agent.env
+ExecStart=/opt/portfolio-agent/.venv/bin/uvicorn api_app:app --host 127.0.0.1 --port 8000 --root-path /api
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

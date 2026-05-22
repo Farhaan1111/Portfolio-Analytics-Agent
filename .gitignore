@@ -5,3 +5,4 @@ __pycache__/
 portfolio_database.db
 *.log
 performance_report*.json
+*.pem

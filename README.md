@@ -277,6 +277,21 @@ python api_smoke_test.py
 python -c "from streamlit.testing.v1 import AppTest; at = AppTest.from_file('streamlit_app.py').run(timeout=20); print('APP_ERRORS=' + str(len(at.exception)))"
 ```
 
+## AWS Deployment
+
+For AWS EC2 deployment steps, systemd service files, and Nginx reverse-proxy setup, see:
+
+```text
+deployment/aws_ec2_deployment.md
+```
+
+The included EC2 templates deploy:
+
+- Streamlit UI at `/`
+- FastAPI under `/api/`
+- Gemini secrets through `/etc/portfolio-agent.env`
+- Private local app ports behind public Nginx
+
 ## Design Notes
 
 - The required evaluator is deterministic and does not depend on Gemini.

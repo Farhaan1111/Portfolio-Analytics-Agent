@@ -1,0 +1,15 @@
+[Unit]
+Description=Portfolio Analytics Agent Streamlit UI
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/portfolio-agent
+EnvironmentFile=/etc/portfolio-agent.env
+ExecStart=/opt/portfolio-agent/.venv/bin/streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
