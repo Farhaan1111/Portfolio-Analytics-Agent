@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "H1",
+      "type": "hybrid",
+      "difficulty": "medium",
+      "question": "For the Tech Innovation Fund, show sector exposures and the top 3 holdings by cost basis.",
+      "ground_truth": {
+        "portfolio_name": "Tech Innovation Fund",
+        "top_holdings_sql": "SELECT h.holding_id, s.symbol, s.company_name, s.asset_type, sec.sector_name, h.quantity, h.current_weight, h.cost_basis, ROUND(h.quantity * s.current_price, 2) AS current_value FROM holdings h JOIN securities s ON h.security_id = s.security_id LEFT JOIN sectors sec ON s.sector_id = sec.sector_id JOIN portfolios p ON h.portfolio_id = p.portfolio_id WHERE p.portfolio_name = 'Tech Innovation Fund' ORDER BY h.cost_basis DESC LIMIT 3;",
+        "expected_result_type": "hybrid_exposure_and_holdings",
+        "explanation": "Uses exposure calculator for sector breakdown and SQL query tool for top holdings."
+      }
+    },
+    {
+      "id": "H2",
+      "type": "hybrid",
+      "difficulty": "medium",
+      "question": "Calculate sector exposure breakdown and top 4 holdings by value for International Equity Fund.",
+      "ground_truth": {
+        "portfolio_name": "International Equity Fund",
+        "top_holdings_sql": "SELECT h.holding_id, s.symbol, s.company_name, s.asset_type, sec.sector_name, h.quantity, h.current_weight, h.cost_basis, ROUND(h.quantity * s.current_price, 2) AS current_value FROM holdings h JOIN securities s ON h.security_id = s.security_id LEFT JOIN sectors sec ON s.sector_id = sec.sector_id JOIN portfolios p ON h.portfolio_id = p.portfolio_id WHERE p.portfolio_name = 'International Equity Fund' ORDER BY current_value DESC LIMIT 4;",
+        "expected_result_type": "hybrid_exposure_and_holdings",
+        "explanation": "Uses exposure calculator for sector breakdown and SQL query tool for top holdings by current value."
+      }
+    }
+  ]
+}
