@@ -61,6 +61,11 @@ def test_agent_answers_required_and_hybrid_questions(db_path: Path) -> None:
     assert count_response["tool_name"] == "sql_query"
     assert count_response["data"]["rows"][0]["COUNT(*)"] == 13
 
+    risk_response = agent.answer_question("Which portfolios have medium target risk?")
+    assert risk_response["tool_name"] == "sql_query"
+    assert risk_response["sql_source"] == "rules:target_risk_portfolios"
+    assert {row["target_risk_level"] for row in risk_response["data"]["rows"]} == {"Medium"}
+
     hybrid_response = agent.answer_question(
         "For the Tech Innovation Fund, show sector exposures and the top 3 holdings by cost basis."
     )

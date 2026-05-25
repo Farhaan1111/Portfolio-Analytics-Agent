@@ -245,6 +245,30 @@ class PortfolioAgent:
                 "SELECT SUM(total_aum) FROM portfolios WHERE target_risk_level = 'High';"
             )
 
+        target_risk_level = self._find_target_risk_level(normalized)
+        if (
+            target_risk_level
+            and "portfolio" in normalized
+            and "risk" in normalized
+        ):
+            if "how many" in normalized or "count" in normalized:
+                return GeneratedSQL(
+                    "SELECT COUNT(*) FROM portfolios WHERE target_risk_level = ?;",
+                    (target_risk_level,),
+                    source="rules:target_risk_count",
+                )
+
+            return GeneratedSQL(
+                """
+                SELECT portfolio_name, target_risk_level, status, total_aum
+                FROM portfolios
+                WHERE target_risk_level = ?
+                ORDER BY portfolio_name;
+                """,
+                (target_risk_level,),
+                source="rules:target_risk_portfolios",
+            )
+
         if "top" in normalized and "holdings" in normalized and "cost basis" in normalized:
             portfolio_name = self._find_portfolio_name(question)
             if portfolio_name:
@@ -465,6 +489,13 @@ Question: {question}
         for sector_name in self._list_sector_names():
             if _normalize_text(sector_name) in normalized_text:
                 return sector_name
+        return None
+
+    @staticmethod
+    def _find_target_risk_level(normalized_text: str) -> str | None:
+        for level in ("Low", "Medium", "High"):
+            if level.lower() in normalized_text.split():
+                return level
         return None
 
     def _list_sector_names(self) -> list[str]:

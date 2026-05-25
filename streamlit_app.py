@@ -267,6 +267,8 @@ def _init_session() -> None:
         st.session_state.agent = PortfolioAgent(DEFAULT_DB_PATH, ensure_db=True)
     if "question" not in st.session_state:
         st.session_state.question = EXAMPLE_QUESTIONS[0]
+    if "last_selected_question" not in st.session_state:
+        st.session_state.last_selected_question = st.session_state.question
     if "history" not in st.session_state:
         st.session_state.history = []
     if "show_metadata_context" not in st.session_state:
@@ -352,9 +354,9 @@ def _render_ask_tab() -> None:
                 if st.session_state.question in EXAMPLE_QUESTIONS
                 else 0,
             )
-            if st.button("Use selected", width="stretch"):
+            if selected_question != st.session_state.last_selected_question:
                 st.session_state.question = selected_question
-                st.rerun()
+                st.session_state.last_selected_question = selected_question
 
             with st.form("question_form", clear_on_submit=False):
                 question = st.text_area("Question", key="question", height=92)
@@ -393,6 +395,10 @@ def _render_ask_tab() -> None:
 
 
 def _ask_agent(question: str) -> None:
+    if not question.strip():
+        st.error("Please enter a question or choose an example.")
+        return
+
     try:
         response = st.session_state.agent.answer_question(question)
         st.session_state.history.append(response)
