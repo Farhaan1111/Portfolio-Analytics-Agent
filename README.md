@@ -17,19 +17,19 @@ The agent can:
 
 ```text
 .
-├── api_app.py                     # FastAPI REST API
-├── api_smoke_test.py              # API endpoint smoke test
-├── database_schema.sql            # SQLite schema
-├── db_setup.py                    # Database loader
-├── evaluate_agent.py              # Ground-truth evaluator
-├── ground_truth_dataset.json      # Required evaluation questions
-├── hybrid_ground_truth_dataset.json
-├── metadata_retriever.py          # Local schema metadata retriever
-├── portfolio_agent.py             # CLI and agent routing
-├── portfolio_tools.py             # SQL and exposure tools
-├── streamlit_app.py               # Streamlit UI
-├── data/                          # Provided CSV data
-└── tests/                         # Pytest coverage
+|-- api_app.py                     # FastAPI REST API
+|-- api_smoke_test.py              # API endpoint smoke test
+|-- database_schema.sql            # SQLite schema
+|-- db_setup.py                    # Database loader
+|-- evaluate_agent.py              # Ground-truth evaluator
+|-- ground_truth_dataset.json      # Required evaluation questions
+|-- hybrid_ground_truth_dataset.json
+|-- metadata_retriever.py          # Local schema metadata retriever
+|-- portfolio_agent.py             # CLI and agent routing
+|-- portfolio_tools.py             # SQL and exposure tools
+|-- streamlit_app.py               # Streamlit UI
+|-- data/                          # Provided CSV data
+`-- tests/                         # Pytest coverage
 ```
 
 ## Requirements Covered
